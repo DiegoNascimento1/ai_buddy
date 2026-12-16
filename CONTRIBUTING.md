@@ -10,6 +10,8 @@ que facilite a revisão.
 2. Para mudanças grandes (novo recurso, nova dependência, mudança de
    arquitetura), abra primeiro uma **issue** para alinhar a ideia.
 3. Procure issues marcadas com `good first issue` se for sua primeira contribuição.
+4. Use o **Flutter 3.50.3** (Dart 3.14), a mesma versão do CI. Versões
+   diferentes podem trazer lints novos e reprovar o PR.
 
 ## Fluxo de trabalho
 
