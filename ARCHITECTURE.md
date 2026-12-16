@@ -484,6 +484,8 @@ Dependabot abre PRs semanais para pub e GitHub Actions.
 - **Dependências presas pelo SDK**: `window_manager` 0.6+, `screen_retriever`
   0.3+ e `xml` 7.1+ exigem Dart 3.13. Ao subir o Flutter, atualize-as
   (os pacotes de plataforma do `screen_retriever` 0.2 foram descontinuados).
+  O `.github/dependabot.yml` ignora essas versões (e minor/major do Android
+  Gradle Plugin, do Gradle e do plugin do Kotlin) até lá; remova as regras `ignore` ao subir o Flutter.
 - **Web** depende de um proxy CORS; o padrão é público (`allorigins.win`).
   Para uso sério, hospede o seu.
 - **iOS** não tem overlay (limite da plataforma).
