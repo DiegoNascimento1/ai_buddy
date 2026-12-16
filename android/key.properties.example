@@ -1,0 +1,7 @@
+# Copie para android/key.properties (NUNCA versione o arquivo real nem o .jks).
+# Gere a chave com:
+#   keytool -genkey -v -keystore ~/ai-buddy-release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias ai-buddy
+storeFile=/caminho/absoluto/ai-buddy-release.jks
+storePassword=
+keyAlias=ai-buddy
+keyPassword=

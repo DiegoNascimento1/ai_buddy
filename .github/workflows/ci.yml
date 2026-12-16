@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Menor privilégio: o CI só precisa ler o código.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze-test:
+    name: Analyze & Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # Actions fixadas por SHA (com a versão no comentário) — o Dependabot atualiza.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          # Mesma versão usada no desenvolvimento: um stable novo pode trazer
+          # lints novos e quebrar PRs sem relação com a mudança.
+          flutter-version: 3.44.2
+          channel: stable
+          cache: true
+
+      - name: Dependências (lockfile)
+        run: flutter pub get --enforce-lockfile
+
+      - name: Formatação
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      - name: Análise estática
+        run: flutter analyze --fatal-infos
+
+      - name: Testes
+        run: flutter test --coverage
+
+      - name: Dependências desatualizadas (informativo)
+        run: flutter pub outdated

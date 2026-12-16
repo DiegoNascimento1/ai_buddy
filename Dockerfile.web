@@ -1,0 +1,19 @@
+# Versão WEB do AI Buddy: compila com Flutter e serve com nginx sem root.
+#   docker compose up --build web   ->  http://localhost:8080
+#
+# Proxy CORS para os feeds (a URL do feed é anexada codificada). Troque por
+# um proxy seu com: docker compose build --build-arg RSS_PROXY=https://.../?url= web
+ARG RSS_PROXY=https://api.allorigins.win/raw?url=
+
+FROM ghcr.io/cirruslabs/flutter:3.44.0@sha256:46691e311715845de03a3ba4753a475476936805b29431b1f00f1816981033f8 AS build
+ARG RSS_PROXY
+RUN git config --global --add safe.directory '*'
+WORKDIR /app
+COPY . /app
+RUN rm -rf build .dart_tool .flutter-plugins .flutter-plugins-dependencies \
+ && flutter pub get --enforce-lockfile \
+ && flutter build web --release --dart-define=RSS_PROXY="${RSS_PROXY}"
+
+FROM nginxinc/nginx-unprivileged:stable-alpine
+COPY --from=build /app/build/web /usr/share/nginx/html
+EXPOSE 8080

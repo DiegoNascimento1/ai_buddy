@@ -1,0 +1,40 @@
+# AI Buddy via Docker.
+#
+#   docker compose up --build web                          # versão web: http://localhost:8080
+#   VNC_PASSWORD=sua-senha docker compose up --build ai-buddy   # app Linux via noVNC: http://localhost:6080/vnc.html
+#   docker compose down
+#
+# As portas ficam presas ao 127.0.0.1: nada fica acessível para a rede local.
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    image: ai_buddy_web
+    container_name: ai_buddy_web
+    ports:
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  ai-buddy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ai_buddy_novnc
+    container_name: ai_buddy
+    ports:
+      - "127.0.0.1:6080:6080" # noVNC (interface web)
+    environment:
+      # Xvfb + GL por software não compõe transparência: fundo opaco no preview.
+      - AI_BUDDY_OPAQUE=1
+      # Senha do VNC. Vazia => uma senha aleatória é gerada e mostrada no log.
+      - VNC_PASSWORD=${VNC_PASSWORD:-}
+    security_opt:
+      - no-new-privileges:true
+    shm_size: "512m" # memória compartilhada para o rendering GTK/Mesa
+    restart: unless-stopped

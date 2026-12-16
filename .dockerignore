@@ -1,0 +1,25 @@
+# Contexto de build enxuto. As pastas nativas e artefatos são regenerados
+# dentro da imagem. O pubspec.lock VAI junto (builds reproduzíveis).
+
+# Arquivos e pastas ocultos (VCS, CI, editores, caches) — exceto o .metadata
+# do Flutter.
+.*
+!.metadata
+
+build/
+coverage/
+
+# Pastas nativas (recriadas no contêiner quando necessário)
+android/
+ios/
+linux/
+macos/
+windows/
+
+# Documentação, testes e arquivos do próprio Docker
+docs/
+test/
+*.iml
+Dockerfile
+Dockerfile.web
+docker-compose.yml
