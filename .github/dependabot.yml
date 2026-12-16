@@ -27,11 +27,13 @@ updates:
     schedule:
       interval: monthly
     labels: [dependencies, android]
-    # O Android Gradle Plugin e o Gradle precisam ser compatíveis com a versão do
+    # O Android Gradle Plugin, o Gradle e o plugin do Kotlin precisam ser compatíveis com a versão do
     # Flutter, e o CI não compila Android. Só correções (patch) chegam sozinhas;
     # versões minor/major sobem junto com o Flutter, testadas com `flutter build apk`.
     ignore:
       - dependency-name: com.android.application
         update-types: [version-update:semver-minor, version-update:semver-major]
       - dependency-name: gradle-wrapper
+        update-types: [version-update:semver-minor, version-update:semver-major]
+      - dependency-name: org.jetbrains.kotlin.android
         update-types: [version-update:semver-minor, version-update:semver-major]
