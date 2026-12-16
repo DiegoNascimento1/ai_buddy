@@ -7,6 +7,11 @@ abstract final class WindowGeometry {
   static Rect anchorBottomRight(Rect current, Size size) =>
       Rect.fromLTWH(current.right - size.width, current.bottom - size.height, size.width, size.height);
 
+  /// Posição inicial: [size] encostado no canto inferior direito de [workArea]
+  /// (a área útil do monitor, sem barra de tarefas/dock).
+  static Rect alignBottomRight(Size size, Rect workArea) =>
+      Rect.fromLTWH(workArea.right - size.width, workArea.bottom - size.height, size.width, size.height);
+
   /// Escolhe a área visível que contém o centro de [r] (ou [fallback]).
   static Rect pickScreen(Rect r, List<Rect> screens, Rect fallback) {
     for (final s in screens) {

@@ -3,7 +3,8 @@
 #   VNC_PASSWORD=uma-senha docker compose up --build ai-buddy
 #   Abra http://localhost:6080/vnc.html e informe a senha.
 #
-# Imagem base fixada por versão + digest (builds reproduzíveis).
+# Imagem base fixada por versão + digest (builds reproduzíveis). Ela fornece as
+# toolchains; o Flutter em si é instalado abaixo, na versão do projeto.
 FROM ghcr.io/cirruslabs/flutter:3.44.0@sha256:46691e311715845de03a3ba4753a475476936805b29431b1f00f1816981033f8
 
 ENV DEBIAN_FRONTEND=noninteractive
@@ -11,7 +12,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 # Toolchain Linux desktop + display virtual + VNC/noVNC + GL por software
 RUN apt-get update && apt-get install -y --no-install-recommends \
       clang cmake ninja-build pkg-config \
-      libgtk-3-dev liblzma-dev \
+      libgtk-3-dev liblzma-dev libx11-dev libxi-dev \
       xvfb x11vnc fluxbox dbus-x11 xauth xdotool xcompmgr \
       novnc websockify \
       libgl1-mesa-dri libegl1 libgles2 mesa-utils \
@@ -19,8 +20,18 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       ca-certificates openssl \
  && rm -rf /var/lib/apt/lists/*
 
-RUN git config --global --add safe.directory '*' \
- && flutter config --enable-linux-desktop
+# Ainda não há imagem publicada com o Flutter 3.50: trocamos o SDK da base pelo
+# pacote oficial da versão, conferido por SHA-256 (o build falha se não bater).
+# Hash em https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json
+ADD --checksum=sha256:2e33e549e2dc61593bad95296ca55da2bae072c2d84e9c010d80a982037364ce \
+    https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.3-stable.tar.xz /tmp/flutter.tar.xz
+RUN rm -rf /sdks/flutter \
+ && tar -xJf /tmp/flutter.tar.xz -C /sdks \
+ && rm /tmp/flutter.tar.xz \
+ && git config --global --add safe.directory '*' \
+ && flutter --version
+
+RUN flutter config --enable-linux-desktop
 
 WORKDIR /app
 COPY . /app

@@ -29,7 +29,7 @@ jobs:
         with:
           # Mesma versão usada no desenvolvimento: um stable novo pode trazer
           # lints novos e quebrar PRs sem relação com a mudança.
-          flutter-version: 3.44.2
+          flutter-version: 3.50.3
           channel: stable
           cache: true
 

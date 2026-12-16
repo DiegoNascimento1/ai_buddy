@@ -19,9 +19,9 @@ Um único código Dart/Flutter roda em **Windows, macOS, Linux, Android, iOS e w
 
 ## Começando
 
-Pré-requisitos: **Flutter 3.44+** (Dart 3.12+) e as toolchains de cada
+Pré-requisitos: **Flutter 3.50+** (Dart 3.14+) e as toolchains de cada
 plataforma (Visual Studio C++ no Windows, Xcode no macOS/iOS,
-`clang`/`gtk`/`ninja` no Linux, Android Studio para Android).
+`clang`/`gtk`/`ninja`/`libx11-dev`/`libxi-dev` no Linux, Android Studio para Android).
 
 ```bash
 git clone <url-deste-repositório>

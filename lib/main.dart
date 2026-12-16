@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'app/app_dependencies.dart';
 import 'app/buddy_app.dart';
@@ -21,7 +21,7 @@ Future<void> main() async {
   final floating = platform.isDesktop && platform.environment('AI_BUDDY_OPAQUE') != '1';
 
   if (platform.isDesktop) {
-    await DesktopWindowService.initialize(transparent: floating, opaqueBackground: AppColors.paper);
+    DesktopWindowService.initialize(transparent: floating, opaqueBackground: AppColors.paper);
   }
 
   runApp(

@@ -3,6 +3,22 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/);
 versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Alterado
+- **Flutter 3.50.3 / Dart 3.14** (era 3.44.2 / 3.12). Agora é o mínimo exigido.
+- `window_manager` 0.7 e `screen_retriever` 0.4, agora sobre `nativeapi`
+  (sem código de plugin por plataforma). A janela usa a API nativa nova, sem a
+  camada de compatibilidade `legacy.dart`, que está obsoleta.
+- `xml` 7.2.
+- Widgets Material vêm do pacote oficial `material_ui` (o
+  `package:flutter/material.dart` ficou obsoleto no Flutter 3.47).
+- Android: Android Gradle Plugin 9.3.1, Gradle 9.5.0 e Kotlin 2.4.20 (versões
+  do template do Flutter 3.50).
+- Docker e CI fixados no Flutter 3.50.3; os Dockerfiles instalam o pacote
+  oficial conferido por SHA-256.
+- Linux: o build passa a exigir `libx11-dev` e `libxi-dev`.
+
 ## [0.2.0] — 2026-12-15
 
 ### Segurança

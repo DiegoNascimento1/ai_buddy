@@ -10,8 +10,8 @@ import 'package:ai_buddy/domain/entities/buddy_config.dart';
 import 'package:ai_buddy/domain/entities/news.dart';
 import 'package:ai_buddy/domain/services/tip_selector.dart';
 import 'package:ai_buddy/presentation/mascot/mascot_view.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'fakes/fakes.dart';
 

@@ -81,6 +81,8 @@ void main() {
   test('domain e core não dependem de widgets do Flutter nem de pacotes de I/O', () {
     const forbidden = [
       'package:flutter/material.dart',
+      'package:material_ui/',
+      'package:cupertino_ui/',
       'package:flutter/widgets.dart',
       'package:flutter/services.dart',
       'package:http/',
@@ -88,6 +90,8 @@ void main() {
       'package:url_launcher/',
       'package:window_manager/',
       'package:screen_retriever/',
+      'package:nativeapi/',
+      'package:nativeapi_flutter/',
       'package:flutter_overlay_window/',
       'package:xml/',
     ];
