@@ -12,6 +12,9 @@ que facilite a revisão.
 3. Procure issues marcadas com `good first issue` se for sua primeira contribuição.
 4. Use o **Flutter 3.50.3** (Dart 3.14), a mesma versão do CI. Versões
    diferentes podem trazer lints novos e reprovar o PR.
+5. No Linux, até o `flutter test` compila código nativo: instale antes
+   `libgtk-3-dev libx11-dev libxi-dev` (e `clang`). No Windows é preciso o
+   Visual Studio com C++; no macOS, o Xcode.
 
 ## Fluxo de trabalho
 
