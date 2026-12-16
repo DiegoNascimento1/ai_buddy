@@ -14,6 +14,11 @@ void main() {
     expect(r.size, const Size(392, 560));
   });
 
+  test('alignBottomRight encosta no canto inferior direito da área útil', () {
+    const workArea = Rect.fromLTWH(1920, 0, 2560, 1400); // 2º monitor, barra de 40 px embaixo
+    expect(WindowGeometry.alignBottomRight(const Size(176, 190), workArea), const Rect.fromLTWH(4304, 1210, 176, 190));
+  });
+
   test('pickScreen escolhe o monitor que contém o centro', () {
     const r = Rect.fromLTWH(2000, 100, 100, 100);
     expect(WindowGeometry.pickScreen(r, const [screenA, screenB], screenA), screenB);

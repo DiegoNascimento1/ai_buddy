@@ -7,7 +7,16 @@ ARG RSS_PROXY=https://api.allorigins.win/raw?url=
 
 FROM ghcr.io/cirruslabs/flutter:3.44.0@sha256:46691e311715845de03a3ba4753a475476936805b29431b1f00f1816981033f8 AS build
 ARG RSS_PROXY
-RUN git config --global --add safe.directory '*'
+# Ainda não há imagem publicada com o Flutter 3.50: trocamos o SDK da base pelo
+# pacote oficial da versão, conferido por SHA-256 (o build falha se não bater).
+# Hash em https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json
+ADD --checksum=sha256:2e33e549e2dc61593bad95296ca55da2bae072c2d84e9c010d80a982037364ce \
+    https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.3-stable.tar.xz /tmp/flutter.tar.xz
+RUN rm -rf /sdks/flutter \
+ && tar -xJf /tmp/flutter.tar.xz -C /sdks \
+ && rm /tmp/flutter.tar.xz \
+ && git config --global --add safe.directory '*' \
+ && flutter --version
 WORKDIR /app
 COPY . /app
 RUN rm -rf build .dart_tool .flutter-plugins .flutter-plugins-dependencies \

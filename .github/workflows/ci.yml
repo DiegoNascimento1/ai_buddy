@@ -29,9 +29,14 @@ jobs:
         with:
           # Mesma versão usada no desenvolvimento: um stable novo pode trazer
           # lints novos e quebrar PRs sem relação com a mudança.
-          flutter-version: 3.44.2
+          flutter-version: 3.50.3
           channel: stable
           cache: true
+
+      # O `nativeapi` (base do window_manager/screen_retriever) compila código
+      # nativo para a máquina até no `flutter test`; no Linux precisa destes pacotes.
+      - name: Bibliotecas nativas (GTK, X11, Xi)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libgtk-3-dev libx11-dev libxi-dev
 
       - name: Dependências (lockfile)
         run: flutter pub get --enforce-lockfile

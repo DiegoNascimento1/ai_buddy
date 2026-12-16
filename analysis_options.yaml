@@ -15,6 +15,12 @@ analyzer:
   exclude:
     - build/**
     - "**/*.g.dart"
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
 
 linter:
   rules:
@@ -31,5 +37,4 @@ linter:
     - sort_constructors_first
     - test_types_in_equals
     - unawaited_futures
-    - unnecessary_await_in_return
     - use_super_parameters

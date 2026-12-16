@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../data/catalogs/news_catalog.dart';
 import '../../domain/entities/buddy_config.dart';

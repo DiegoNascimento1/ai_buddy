@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Paleta quente (argila/papel) do AI Buddy.
 abstract final class AppColors {
